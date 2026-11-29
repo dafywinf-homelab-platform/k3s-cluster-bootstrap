@@ -18,7 +18,10 @@ decision records); this repo's original design specification and research notes 
    * K3s control plane + workers install/join
    * **Kube-VIP** API virtual IP (ARP mode)
    * **MetalLB** L2 address pool
-   * Automatic OS patching (unattended-upgrades, Ubuntu Pro Livepatch) and k3s upgrades (system-upgrade-controller)
+   * Automatic OS patching (unattended-upgrades, Ubuntu Pro Livepatch). k3s **upgrades** are done by
+     system-upgrade-controller, which Argo CD manages: the target version is in homelab-gitops
+     `apps/platform/maintenance/system-upgrade-controller-config/plans.yaml`. `k3s_version` here only sets the version a
+     fresh install starts at; the Plans then bring every node to the version in Git
    * **Argo CD** and the root `platform` app-of-apps. Traefik, kured, monitoring and storage are deployed by Argo CD
      from [homelab-gitops](https://github.com/dafywinf-homelab-platform/homelab-gitops), not by this repo
    * Smoke tests (Service/Ingress reachability)
@@ -164,7 +167,6 @@ playbooks/
   install_k3s.yml            # k3s (enmanuelmoreira.k3s collection): kube-vip, MetalLB
   configure_os_patching.yml  # unattended-upgrades + Ubuntu Pro (roles/os_patching, roles/ubuntu_pro)
   install_helm.yml
-  upgrade_k3s.yml            # system-upgrade-controller + Plans targeting k3s_version
   install_argocd.yml         # Argo CD + root "platform" Application -> homelab-gitops
   roles/
 docs/
