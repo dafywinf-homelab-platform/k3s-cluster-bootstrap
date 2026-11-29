@@ -4,7 +4,8 @@
 
 Automated day-0/day-1 provisioning of a **K3s** cluster on Proxmox-hosted Ubuntu VMs using **Ansible**. This repo applies opinionated homelab defaults (Kube-VIP, MetalLB, automatic OS patching, Argo CD) and includes a minimal smoke-test to verify networking and ingress.
 
-For the core design and decisions, see **[docs/01-design-specification.md](docs/01-design-specification.md)**.
+The design and its decisions are in **[homelab-architecture](https://github.com/dafywinf-homelab-platform/homelab-architecture/blob/main/README.md)** (chapter 04 · Kubernetes and the
+decision records); this repo's original design specification and research notes moved there on 2026-11-29.
 
 ---
 
@@ -167,8 +168,7 @@ playbooks/
   install_argocd.yml         # Argo CD + root "platform" Application -> homelab-gitops
   roles/
 docs/
-  01-design-specification.md
-  research/
+  README.md                  # where the design docs moved to
 sample/
 ```
 
@@ -195,10 +195,8 @@ proxmox_k3s_kubeconfig
 
 ## Research & Background
 
-* [DNS Resolution](docs/research/01-DNS.md)
-* [MetalLB](docs/research/02-MetalLB.md)
-* [Kube-VIP](docs/research/03-KubeVIP.md)
-* [ARP](docs/research/04-ARP.md)
+Moved to homelab-architecture's [reference/k3s-research](https://github.com/dafywinf-homelab-platform/homelab-architecture/blob/main/reference/k3s-research/): DNS resolution,
+MetalLB, Kube-VIP, ARP, and the k3s + MetalLB + Traefik design study.
 
 ---
 
@@ -212,4 +210,4 @@ This project assumes the Kubernetes target VMs already exist. See the VM pipelin
 
 ## Status & Roadmap
 
-Live backlog and improvements are tracked in **[docs/01-design-specification.md](docs/01-design-specification.md)** under *To-Dos & Improvements*. The README is intentionally focused on usage and setup to stay concise and consistent with the *proxmox-vm-bootstrap* repository.
+Open items are tracked in homelab-architecture's [change log](https://github.com/dafywinf-homelab-platform/homelab-architecture/blob/main/book/10-changelog-and-lessons.md#open-items). The README is intentionally focused on usage and setup to stay concise and consistent with the *proxmox-vm-bootstrap* repository.
