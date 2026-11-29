@@ -118,6 +118,10 @@ kube_vip_tag_version: v0.8.2
 # (uncomment to use kube-vip for services instead of MetalLB)
 # kube_vip_lb_ip_range: "192.168.30.80-192.168.30.90"
 
+# MetalLB is installed and upgraded by Argo CD (homelab-gitops apps/platform/networking/), not by this collection:
+# ansible.cfg skips the collection's `metallb` tasks. The metal_lb_* values below are no longer applied; the
+# address pool lives in homelab-gitops apps/platform/networking/metallb-config/ipaddresspool.yaml.
+
 # metallb type frr or native
 metal_lb_type: native
 
