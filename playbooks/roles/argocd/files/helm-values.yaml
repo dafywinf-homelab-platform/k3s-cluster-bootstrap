@@ -7,6 +7,11 @@ configs:
     # TLS is terminated by Traefik (default certificate); argocd-server serves plain HTTP behind it
     server.insecure: true
   cm:
+    # Check Git for changes every 60 s, plus up to 10 s random spread (chart defaults: 120 s + 60 s). Renovate
+    # auto-merges image updates in the deploy repo, so this sets how soon a release reaches SIT. GitHub can't reach
+    # the cluster to send a webhook, so polling is the only signal
+    timeout.reconciliation: 60s
+    timeout.reconciliation.jitter: 10s
     # Report a child Application's own health as its health (removed from the defaults in Argo CD 1.8), so the
     # sync waves on the app-of-apps in homelab-gitops wait for each platform group to be Healthy, not just created.
     resource.customizations.health.argoproj.io_Application: |
